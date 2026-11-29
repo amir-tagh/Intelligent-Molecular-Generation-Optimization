@@ -19,8 +19,8 @@ systems have not been validated.
 ## 2. Clone the Repository
 
 ```bash
-git clone https://github.com/amir-tagh/REINVENT4-Scaffold-Generator.git
-cd REINVENT4-Scaffold-Generator
+git clone https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization.git
+cd Intelligent-Molecular-Generation-Optimization
 ```
 
 ## 3. Create Computational Environments

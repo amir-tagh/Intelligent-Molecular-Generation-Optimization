@@ -1,4 +1,4 @@
-# REINVENT4 Scaffold Generator — V7
+# Intelligent Molecular Generation & Optimization — V7
 
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
@@ -6,14 +6,16 @@
 ![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey.svg)
 ![GPU](https://img.shields.io/badge/Acceleration-CUDA-76B900.svg)
 
-An integrated computational drug discovery platform for
+An integrated AI-driven computational drug discovery platform for
 scaffold-based molecular generation, molecular property prediction,
 multiparameter optimization, diversity-aware compound selection,
 and commercial compound screening.
 
 The platform integrates REINVENT4 LibInvent with cheminformatics,
 machine learning-based ADMET prediction, synthetic complexity
-assessment, and configurable molecular optimization.
+assessment, configurable molecular optimization, and commercial
+chemical library screening to accelerate the discovery of
+drug-like small molecules.
 
 ## Key Features
 
@@ -85,8 +87,8 @@ CUDA compatibility and runtime configuration.
 Clone the repository:
 
 ```bash
-git clone https://github.com/amir-tagh/REINVENT4-Scaffold-Generator.git
-cd REINVENT4-Scaffold-Generator
+git clone https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization.git
+cd Intelligent-Molecular-Generation-Optimization
 ```
 
 Create the computational environments:
@@ -279,7 +281,7 @@ for detailed configuration, usage, outputs, and limitations.
 ## Repository Structure
 
 ```text
-REINVENT4-Scaffold-Generator/
+Intelligent-Molecular-Generation-Optimization/
 ├── scripts/
 │   ├── run_reinvent_v6.sh
 │   ├── run_reinvent_v7.sh
