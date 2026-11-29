@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the following metadata."
-title: "REINVENT4 Scaffold Generator: Integrated Molecular Generation and Multiparameter Optimization"
+title: "Intelligent Molecular Generation & Optimization"
 type: software
 authors:
   - family-names: Taghavi
     given-names: Amirhossein
 version: 7.0.0
-repository-code: "https://github.com/amir-tagh/REINVENT4-Scaffold-Generator"
+repository-code: "https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization"
 license: MIT
 keywords:
   - molecular generation
