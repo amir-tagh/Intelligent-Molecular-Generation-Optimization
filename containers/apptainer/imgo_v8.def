@@ -1,0 +1,65 @@
+Bootstrap: localimage
+From: imgo_base.sif
+
+%labels
+    Name IMGO
+    Version 8.0.0
+    Description Intelligent Molecular Generation and Optimization
+
+%files
+    packages/reinvent4.tar.gz /opt/reinvent4.tar.gz
+    packages/admet_ai.tar.gz /opt/admet_ai.tar.gz
+    packages/cns_mpo.tar.gz /opt/cns_mpo.tar.gz
+    source/scripts /opt/imgo/scripts
+    source/config /opt/imgo/config
+    source/tests /opt/imgo/tests
+
+%post
+    set -e
+
+    mkdir -p /opt/imgo/envs/reinvent4
+    mkdir -p /opt/imgo/envs/admet_ai
+    mkdir -p /opt/imgo/envs/cns_mpo
+
+    echo "Extracting REINVENT4"
+    tar -xzf /opt/reinvent4.tar.gz \
+        -C /opt/imgo/envs/reinvent4
+    rm /opt/reinvent4.tar.gz
+
+    echo "Extracting ADMET-AI"
+    tar -xzf /opt/admet_ai.tar.gz \
+        -C /opt/imgo/envs/admet_ai
+    rm /opt/admet_ai.tar.gz
+
+    echo "Extracting CNS MPO"
+    tar -xzf /opt/cns_mpo.tar.gz \
+        -C /opt/imgo/envs/cns_mpo
+    rm /opt/cns_mpo.tar.gz
+
+    mkdir -p /opt/imgo/inputs
+    mkdir -p /opt/imgo/results
+    mkdir -p /opt/imgo/databases
+    mkdir -p /opt/imgo/priors
+    mkdir -p /opt/imgo/scscore
+
+%environment
+    export IMGO_ROOT=/opt/imgo
+    export IMGO_REINVENT_PY=/opt/imgo/envs/reinvent4/bin/python
+    export IMGO_ADMET_PY=/opt/imgo/envs/admet_ai/bin/python
+    export IMGO_PKA_PY=/opt/imgo/envs/cns_mpo/bin/python
+    export PYTHONPATH=/opt/imgo/scripts
+    export PYTHONUNBUFFERED=1
+    export PYTHONDONTWRITEBYTECODE=1
+
+%test
+    set -e
+
+    for ENV in reinvent4 admet_ai cns_mpo
+    do
+        /opt/imgo/envs/$ENV/bin/python -c \
+            "import torch, rdkit, numpy, pandas; print('PASS')"
+    done
+
+%runscript
+    cd /opt/imgo
+    exec /bin/bash /opt/imgo/scripts/run_reinvent_v8.sh "$@"

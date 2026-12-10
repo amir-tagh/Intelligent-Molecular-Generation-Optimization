@@ -608,3 +608,21 @@ External software and pretrained models remain subject to
 their respective upstream licensing requirements.
 
 See [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Containerized Deployment
+
+IMGO V8 provides GPU-enabled Apptainer deployment with
+three isolated scientific environments for molecular
+generation, ADMET prediction and pKa prediction.
+
+The Apptainer container has been built and validated on
+NVIDIA L4 GPUs through molecular optimization and offline
+commercial screening.
+
+Build recipes, execution scripts, deployment requirements
+and validation status are available in the
+[Containerization Documentation](containers/README.md).
+
+A Docker build recipe is also provided for future deployment.

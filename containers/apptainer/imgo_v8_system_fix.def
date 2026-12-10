@@ -1,0 +1,47 @@
+Bootstrap: localimage
+From: imgo_v8.0.0.sif
+
+%post
+    set -e
+
+    export DEBIAN_FRONTEND=noninteractive
+
+    apt-get update
+
+    apt-get install -y --no-install-recommends \
+        libxrender1 \
+        libxext6 \
+        libsm6 \
+        libgl1 \
+        libglib2.0-0t64 \
+        libx11-6 \
+        libfontconfig1 \
+        libfreetype6 \
+        libcairo2 \
+        libgomp1 \
+        ca-certificates \
+        util-linux
+
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+
+%test
+    set -e
+
+    export PYTHONPATH=/opt/imgo/scripts
+
+    /opt/imgo/envs/reinvent4/bin/python -c \
+        "import reinvent; print('REINVENT4: PASS')"
+
+    /opt/imgo/envs/admet_ai/bin/python -c \
+        "import admet_ai; print('ADMET-AI: PASS')"
+
+    /opt/imgo/envs/cns_mpo/bin/python -c \
+        "import prop_profiler; print('PropProfiler: PASS')"
+
+    /opt/imgo/envs/reinvent4/bin/python -c \
+        "import v8.core.checkpoint; import v8.chembl.chembl_client; print('IMGO modules: PASS')"
+
+%runscript
+    cd /opt/imgo
+    exec /bin/bash /opt/imgo/scripts/run_reinvent_v8.sh "$@"
