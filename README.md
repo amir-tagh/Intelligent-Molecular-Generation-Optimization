@@ -1,15 +1,16 @@
-# Intelligent Molecular Generation & Optimization — V7
+# Intelligent Molecular Generation & Optimization — V8
 
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
-![Version](https://img.shields.io/badge/Version-7.0.0-green.svg)
+![Version](https://img.shields.io/badge/Version-8.0.0-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey.svg)
 ![GPU](https://img.shields.io/badge/Acceleration-CUDA-76B900.svg)
 
 An integrated AI-driven computational drug discovery platform for
 scaffold-based molecular generation, molecular property prediction,
 multiparameter optimization, diversity-aware compound selection,
-and commercial compound screening.
+commercial compound screening, ChEMBL bioactivity intelligence,
+and recoverable computational execution.
 
 The platform integrates REINVENT4 LibInvent with cheminformatics,
 machine learning-based ADMET prediction, synthetic complexity
@@ -41,6 +42,17 @@ drug-like small molecules.
 - Configurable commercial screening and remote submission limits.
 - Commercial annotation of CMOS V2 selected molecules.
 
+- Adaptive molecular sampling and bounded GPU memory recovery.
+- Persistent generation checkpoints and random state recovery.
+- Batch-level ADMET-AI and MolGpKa prediction checkpoints.
+- Dependency-aware optimization stage recovery.
+- Atomic output writing and checkpoint integrity verification.
+- Concurrent execution protection.
+- ChEMBL exact molecular matching and structural similarity screening.
+- Bioactivity, biological target, assay and publication annotation.
+- Release-aware ChEMBL SQLite caching.
+- Configurable runtime paths and pinned model resources.
+
 ## Platform Architecture
 
 ```mermaid
@@ -65,6 +77,19 @@ flowchart TD
     P --> S[CMOS V2 Commercial Integration]
     Q --> S
     S --> T[Commercially Annotated Molecular Library]
+    M --> U[Optional ChEMBL Screening]
+    U --> V[Exact Matches and Structural Analogs]
+    U <--> W[Release-Aware ChEMBL Cache]
+    V --> X[Bioactivity and Target Extraction]
+    X --> Y[Evidence Integration]
+    T --> Y
+    M --> Y
+    Y --> Z[Evidence-Annotated Molecular Library]
+    REC[Checkpoint and Recovery Infrastructure] -.-> D
+    REC -.-> F
+    REC -.-> G
+    REC -.-> H
+    REC -.-> K
 ```
 
 ## Installation
@@ -130,15 +155,33 @@ Public example molecules are provided in
 
 ## Execution
 
+### Runtime Configuration
+
+V8 supports configurable installation and interpreter paths.
+
+| Environment variable | Purpose |
+|---|---|
+| IMGO_ROOT | Platform installation directory |
+| IMGO_REINVENT_PY | REINVENT4 Python interpreter |
+| IMGO_ADMET_PY | ADMET-AI Python interpreter |
+| IMGO_PKA_PY | MolGpKa Python interpreter |
+
+The original HyperGator paths remain the default configuration.
+For independent installations, set these variables to the
+appropriate absolute paths.
+
+External model revisions and checksums are recorded in
+[Model Manifest](config/model_manifest.json).
+
 ### Local GPU Execution
 
+Requires compatible GPU hardware, CUDA drivers, scientific
+environments and pretrained models.
+
 ```bash
-bash scripts/run_reinvent_v6.sh \
+bash scripts/run_reinvent_v8.sh full \
     examples/example_hits.txt \
-    100 \
-    results/example \
-    cns \
-    10
+    100 results/v8/example cns 10
 ```
 
 ### HPC Execution
@@ -147,25 +190,36 @@ bash scripts/run_reinvent_v6.sh \
 sbatch \
     --account=YOUR_ACCOUNT \
     --partition=YOUR_GPU_PARTITION \
-    scripts/run_reinvent_v6.sh \
+    scripts/run_reinvent_v8.sh full \
     examples/example_hits.txt \
-    1000 \
-    results/example_hpc \
-    cns \
-    30
+    1000 results/v8/example_hpc cns 30
 ```
-
-Submit from the repository root.
 
 | Argument | Description |
 |---|---|
-| 1 | Input molecular library |
-| 2 | Target number of molecules per parent |
-| 3 | Output directory |
-| 4 | Optimization profile |
-| 5 | Number of selected molecules per parent |
+| full | Integrated generation and optimization mode |
+| Input | Input molecular library |
+| N | Target number of molecules per parent |
+| Output | Output directory |
+| Profile | Optimization profile |
+| Select | Number of selected molecules per parent |
 
-The target generation count is not guaranteed for every scaffold.
+The requested generation count is a target. Sampling exhaustion
+and incomplete generation are explicitly reported.
+
+### Recovery and Restart
+
+Restart an interrupted run using the same command,
+configuration and output directory.
+
+Completed generation checkpoints, prediction batches and
+optimization stages are reused when their integrity and
+configuration checks pass.
+
+### Container Deployment
+
+Docker and Apptainer deployment are under development.
+Container-based execution has not yet been validated.
 
 ## Computational Modules
 
@@ -233,10 +287,10 @@ See the [CMOS Documentation](docs/CMOS_DOCUMENTATION.md)
 for additional methodological details.
 
 
-## V7 Commercial Compound Screening
+## Commercial Compound Screening
 
-V7 extends the original V6 workflow with commercial catalog
-screening through SwissSimilarity.
+Introduced in V7 and retained in V8, commercial catalog
+screening is performed through SwissSimilarity.
 
 Supported commercial libraries:
 
@@ -251,17 +305,17 @@ Supported commercial libraries:
 
 The default profile uses Enamine and ChemBridge.
 
-### Full V7 Pipeline
+### Full V8 Pipeline
 
-    bash scripts/run_reinvent_v7.sh full examples/example_hits.txt 100 results/v7/example cns 10
+    bash scripts/run_reinvent_v8.sh full examples/example_hits.txt 100 results/v8/example cns 10
 
 ### Commercial-Only Screening
 
-    bash scripts/run_reinvent_v7.sh commercial-only results/example/cmos/CMOS_V2_selected.csv results/v7/commercial --libraries Enamine ChemBridge
+    bash scripts/run_reinvent_v8.sh commercial-only results/v8/example/cmos/CMOS_V2_selected.csv results/v8/commercial --libraries Enamine ChemBridge
 
 ### Remote Screening
 
-    bash scripts/run_reinvent_v7.sh commercial-only tests/commercial_screening/mock_cmos.csv results/v7/remote --libraries Enamine --allow-remote --maximum-new-jobs 1
+    bash scripts/run_reinvent_v8.sh commercial-only tests/commercial_screening/mock_cmos.csv results/v8/remote --libraries Enamine --allow-remote --maximum-new-jobs 1
 
 Remote submissions are disabled by default.
 
@@ -278,6 +332,93 @@ Independent end-to-end deployment remains unvalidated.
 See the [Commercial Screening Documentation](docs/COMMERCIAL_SCREENING.md)
 for detailed configuration, usage, outputs, and limitations.
 
+## V8 Computational Recovery
+
+V8 extends the validated V7 scientific workflow with persistent
+recovery infrastructure while retaining the CMOS V2 scoring
+methodology and commercial screening algorithms.
+
+| Component | Recovery mechanism |
+|---|---|
+| Molecular generation | Per-parent checkpoints and adaptive sampling |
+| GPU memory exhaustion | Bounded retries and reduced sampling batches |
+| ADMET-AI | Persistent prediction batches |
+| MolGpKa | Persistent prediction batches |
+| CNS, ADME and toxicity | Dependency-aware stage checkpoints |
+| CMOS V2 | Configuration and output integrity verification |
+| Commercial screening | Persistent cache and session recovery |
+| ChEMBL screening | Release-aware API response caching |
+
+Checkpoint compatibility is determined by configuration,
+input and dependency fingerprints. Completed outputs are
+validated before reuse.
+
+## ChEMBL Molecular and Bioactivity Screening
+
+V8 introduces optional integration with the ChEMBL REST API.
+
+The screening workflow includes:
+
+- Canonical SMILES and InChIKey matching.
+- Stereochemistry-aware molecular identity classification.
+- Configurable structural similarity screening.
+- Retrieval of reported IC50, EC50, Ki and Kd measurements.
+- Biological target and organism annotation.
+- Assay confidence and experimental metadata.
+- Publication titles, DOI and PubMed identifiers.
+- Release-aware SQLite caching, pagination and bounded retries.
+- Non-destructive integration with the original CMOS V2 library.
+
+### Full Pipeline with ChEMBL
+
+```bash
+bash scripts/run_reinvent_v8.sh full \
+    examples/example_hits.txt \
+    100 results/v8/full_chembl cns 10 \
+    --enable-chembl \
+    --chembl-minimum-similarity 60 \
+    --chembl-maximum-analogs 20 \
+    --chembl-minimum-assay-confidence 8
+```
+
+### ChEMBL-Only Screening
+
+```bash
+bash scripts/run_reinvent_v8.sh chembl-only \
+    results/v8/example/cmos/CMOS_V2_selected.csv \
+    results/v8/chembl_only \
+    --chembl-minimum-similarity 60 \
+    --chembl-maximum-analogs 20
+```
+
+### ChEMBL Configuration
+
+| Parameter | Default |
+|---|---:|
+| Minimum similarity | 60% |
+| Maximum structural analogs per query | 20 |
+| Minimum assay confidence for high-confidence annotation | 8 |
+
+Exact and special molecular matches are retained separately
+from the structural analog limit.
+
+ChEMBL similarity thresholds use a 0–100 scale, whereas
+commercial screening thresholds use a 0–1 scale.
+The underlying similarity scores are not necessarily equivalent.
+
+Enabling ChEMBL authorizes read-only external API requests.
+Only submit molecular structures authorized for external
+transmission.
+
+ChEMBL integration adds 18 annotations without modifying
+original molecular properties, CMOS V2 scores or selection ranks.
+When both screening modules are enabled, the final library
+contains 39 additional commercial and ChEMBL annotations.
+
+Structural similarity does not establish biological activity.
+Reported measurements apply to the corresponding database
+compounds and experimental conditions.
+
 ## Repository Structure
 
 ```text
@@ -285,6 +426,14 @@ Intelligent-Molecular-Generation-Optimization/
 ├── scripts/
 │   ├── run_reinvent_v6.sh
 │   ├── run_reinvent_v7.sh
+│   ├── run_reinvent_v8.sh
+│   ├── run_reinvent_v8_core.sh
+│   ├── run_reinvent_v8_chembl.sh
+│   ├── v8/
+│   │   ├── core/
+│   │   ├── generation/
+│   │   ├── optimization/
+│   │   └── chembl/
 │   ├── commercial/
 │   ├── scaffold_libinvent_v5_devicefix.py
 │   ├── cumulative_score.py
@@ -301,6 +450,7 @@ Intelligent-Molecular-Generation-Optimization/
 │   └── plot_cmos_benchmark.py
 ├── config/
 │   ├── commercial_sources.json
+│   ├── model_manifest.json
 │   ├── optimization_profiles.json
 │   ├── cns_sensitivity_profiles.json
 │   └── runtime.example.conf
@@ -314,7 +464,8 @@ Intelligent-Molecular-Generation-Optimization/
 ├── examples/
 │   └── example_hits.txt
 ├── tests/
-│   └── commercial_screening/
+│   ├── commercial_screening/
+│   └── v8/
 ├── docs/
 │   ├── COMMERCIAL_SCREENING.md
 │   ├── INSTALLATION.md
@@ -351,6 +502,21 @@ predicted properties, optimization scores and selection ranks.
 The selected SMILES file provides the prioritized molecular
 library for downstream computational and experimental studies.
 
+### Additional V8 Outputs
+
+| Output | Purpose |
+|---|---|
+| stage_checkpoints/ | Optimization stage recovery |
+| admet/admet_checkpoints/ | ADMET prediction recovery |
+| admet/pka_checkpoints/ | pKa prediction recovery |
+| chembl/ChEMBL_Matches.csv | Molecular matches and structural analogs |
+| chembl/ChEMBL_Query_Summary.csv | Screening coverage |
+| chembl/ChEMBL_Bioactivities.csv | Reported bioactivity measurements |
+| chembl/ChEMBL_Bioactivity_Summary.csv | Bioactivity coverage |
+| final/CMOS_V2_ChEMBL_Annotated.csv | Evidence-annotated selected library |
+
+ChEMBL outputs are generated when ChEMBL screening is enabled.
+
 ## Validation and Reproducibility
 
 The original V6 computational workflow was executed on
@@ -369,6 +535,33 @@ validation. Independent end-to-end deployment, fresh
 environment installation and the public example runs
 have not yet been validated.
 
+### V8 Validation on HyperGator
+
+| Benchmark | Result |
+|---|---|
+| Large-scale molecular generation | 8,000 unique molecules across eight parents |
+| Real generation interruption and recovery | Passed |
+| ADMET prediction benchmark | 8,000 molecules |
+| Cross-node prediction checkpoint reuse | Passed |
+| Integrated V8 pipeline benchmark | 30 generated molecules |
+| Initial integrated runtime | 150 seconds |
+| Restart runtime | 53 seconds |
+| Restart speedup | 2.83x |
+| Runtime reduction | 64.7% |
+| Restart output integrity | 14 identical CSV checksums |
+| ChEMBL positive and negative controls | Passed |
+| Concurrent output-directory lock test | Passed |
+
+The large-scale generation and ADMET benchmarks are distinct
+from the smaller integrated V8 pipeline benchmark.
+
+The integrated restart reused completed computational stages
+and cached screening responses. It did not include new
+commercial screening submissions.
+
+Independent installation, complete large-scale V8 execution
+and container runtime validation remain pending.
+
 ## Limitations
 
 - Predicted molecular properties require experimental validation.
@@ -379,6 +572,9 @@ have not yet been validated.
 - Absence of returned exact matches does not establish catalog absence.
 - Large-scale remote screening and concurrency remain unvalidated.
 - CPU-only execution has not been validated.
+- ChEMBL coverage depends on database content and API availability.
+- Structural analog activity cannot be assigned to generated molecules.
+- Container deployment remains unvalidated.
 - Diversity-aware selection is performed per parent molecule.
 - Global uniqueness across different parent selections is not guaranteed.
 
