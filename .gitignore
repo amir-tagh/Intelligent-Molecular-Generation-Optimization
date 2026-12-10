@@ -56,3 +56,22 @@ databases/
 # Public commercial screening test fixtures
 !tests/commercial_screening/mock_cmos.csv
 !tests/commercial_screening/batch_test.smi
+
+# Local IMGO development artifacts
+IMGO_Development_Statistics.txt
+IMGO_Presentation_Data.tar.gz
+Recovery_Integration.txt
+V8_optimization_source.txt
+V8_prediction_environment.txt
+
+# External source dependencies
+scscore/
+
+# Additional development backups
+*.bak.*
+*.pre_stage_recovery
+*.pre_commercial_recovery
+
+# Container artifacts
+*.sif
+*.simg
