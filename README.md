@@ -654,3 +654,35 @@ Initial CI benchmark:
 Test count and coverage badges represent the initial CI benchmark.
 GPU-intensive scientific validation remains separate and is
 performed using Slurm and Apptainer on HiPerGator.
+
+### Continuous Delivery
+
+IMGO provides four GitHub Actions workflows:
+
+| Workflow | Purpose | Trigger |
+|---|---|---|
+| ci.yml | Automated testing and source validation | Push and pull request |
+| security.yml | Python dependency vulnerability auditing | Push, pull request and weekly |
+| container.yml | Docker construction and GHCR publication | Manual |
+| release.yml | Versioned source releases and SHA256 checksums | Version tag |
+
+Container delivery and release publication require successful
+CI and security checks for the same source commit.
+
+To trigger a Docker validation build:
+
+    gh workflow run container.yml --ref main -f publish=false
+
+To build, validate and publish the container:
+
+    gh workflow run container.yml --ref main -f publish=true
+
+Docker publication is restricted to the main branch.
+
+The Apptainer container has been built and scientifically tested
+through stages 1–9 on HiPerGator. Docker delivery and automated
+release publication are configured but have not yet been
+validated through execution.
+
+Routine CI does not require GPU resources, external scientific
+model weights or access to HiPerGator.
