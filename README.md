@@ -626,3 +626,31 @@ and validation status are available in the
 [Containerization Documentation](containers/README.md).
 
 A Docker build recipe is also provided for future deployment.
+
+## Continuous Integration and Software Quality
+
+[![CI](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/ci.yml)
+[![Security Audit](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/security.yml)
+![Tests](https://img.shields.io/badge/Tests-68%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/V8%20Coverage-50.72%25-blue)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+
+IMGO uses GitHub Actions for automated CPU-based software
+validation, Python and shell syntax checks, configuration
+validation, unit testing, and dependency security auditing.
+
+Initial CI benchmark:
+
+| Metric | Result |
+|---|---:|
+| Automated tests | 68 |
+| Passed | 68 |
+| Failed | 0 |
+| Skipped | 0 |
+| V8 line coverage | 50.72% |
+| Test execution | 4.13 seconds |
+| Total CI execution | 63 seconds |
+
+Test count and coverage badges represent the initial CI benchmark.
+GPU-intensive scientific validation remains separate and is
+performed using Slurm and Apptainer on HiPerGator.
