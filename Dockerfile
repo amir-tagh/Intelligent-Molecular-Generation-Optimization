@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     ca-certificates \
     build-essential \
-    libxrender1 \
+    libglib2.0-0t64 libx11-6 libfontconfig1 libfreetype6 libcairo2 libgomp1 libxrender1 \
     libxext6 \
     libsm6 \
     libgl1 \

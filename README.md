@@ -626,3 +626,63 @@ and validation status are available in the
 [Containerization Documentation](containers/README.md).
 
 A Docker build recipe is also provided for future deployment.
+
+## Continuous Integration and Software Quality
+
+[![CI](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/ci.yml)
+[![Security Audit](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/amir-tagh/Intelligent-Molecular-Generation-Optimization/actions/workflows/security.yml)
+![Tests](https://img.shields.io/badge/Tests-68%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/V8%20Coverage-50.72%25-blue)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+
+IMGO uses GitHub Actions for automated CPU-based software
+validation, Python and shell syntax checks, configuration
+validation, unit testing, and dependency security auditing.
+
+Initial CI benchmark:
+
+| Metric | Result |
+|---|---:|
+| Automated tests | 68 |
+| Passed | 68 |
+| Failed | 0 |
+| Skipped | 0 |
+| V8 line coverage | 50.72% |
+| Test execution | 4.13 seconds |
+| Total CI execution | 63 seconds |
+
+Test count and coverage badges represent the initial CI benchmark.
+GPU-intensive scientific validation remains separate and is
+performed using Slurm and Apptainer on HiPerGator.
+
+### Continuous Delivery
+
+IMGO provides four GitHub Actions workflows:
+
+| Workflow | Purpose | Trigger |
+|---|---|---|
+| ci.yml | Automated testing and source validation | Push and pull request |
+| security.yml | Python dependency vulnerability auditing | Push, pull request and weekly |
+| container.yml | Docker construction and GHCR publication | Manual |
+| release.yml | Versioned source releases and SHA256 checksums | Version tag |
+
+Container delivery and release publication require successful
+CI and security checks for the same source commit.
+
+To trigger a Docker validation build:
+
+    gh workflow run container.yml --ref main -f publish=false
+
+To build, validate and publish the container:
+
+    gh workflow run container.yml --ref main -f publish=true
+
+Docker publication is restricted to the main branch.
+
+The Apptainer container has been built and scientifically tested
+through stages 1–9 on HiPerGator. Docker delivery and automated
+release publication are configured but have not yet been
+validated through execution.
+
+Routine CI does not require GPU resources, external scientific
+model weights or access to HiPerGator.
